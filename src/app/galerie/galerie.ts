@@ -4,10 +4,11 @@ import { Icon } from '../icon';
 import { Reveal } from '../reveal';
 import { DIMS } from './dims';
 import { AVIS } from '../avis.data';
+import { AvisEspace } from '../avis-espace/avis-espace';
 
 @Component({
   selector: 'app-galerie',
-  imports: [Icon, Reveal],
+  imports: [Icon, Reveal, AvisEspace],
   templateUrl: './galerie.html',
   styleUrl: './galerie.css',
   host: { '(window:keydown)': 'key($event)' }

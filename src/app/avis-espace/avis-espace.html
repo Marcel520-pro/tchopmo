@@ -1,0 +1,41 @@
+<section class="espace" appReveal>
+    <p class="eyebrow"><span class="trait"></span>Votre avis compte</p>
+    <h2>Laissez votre <em>avis</em></h2>
+    <p class="sous">Dites-nous ce que vous avez pensé de votre repas.</p>
+
+    <div class="cols">
+        <form (submit)="envoyer($event)" novalidate>
+            <label>Votre nom
+                <input type="text" autocomplete="name" [value]="nom()" (input)="nom.set(val($event))">
+            </label>
+
+            <fieldset>
+                <legend>Votre note</legend>
+                <div class="etoiles">
+                    @for (n of notes; track n) {
+                    <button type="button" class="etoile" [class.on]="n <= note()" [attr.aria-pressed]="n === note()"
+                        [attr.aria-label]="n + ' sur 5'" (click)="note.set(n)">
+                        <app-icon name="star" [size]="30" [fill]="n <= note()" />
+                    </button>
+                    }
+                </div>
+            </fieldset>
+
+            <label>Votre avis <span class="opt">(facultatif)</span>
+                <textarea rows="4" [value]="texte()" (input)="texte.set(val($event))"></textarea>
+            </label>
+
+            @if (essaye() && erreur()) { <p class="erreur" role="alert">{{ erreur() }}</p> }
+
+            <button type="submit" class="btn plein"><app-icon name="send" [size]="20" /> Envoyer mon avis</button>
+        </form>
+
+        <aside class="fb">
+            <h3>Aussi sur Facebook</h3>
+            <p>Retrouvez nos publications et les avis de nos clients sur notre page.</p>
+            <a class="btn contour" [href]="facebook" target="_blank" rel="noopener">
+                <app-icon name="facebook" [size]="18" /> Voir notre page Facebook
+            </a>
+        </aside>
+    </div>
+</section>
