@@ -1,0 +1,28 @@
+<div class="page">
+  <h1>Notre histoire</h1>
+
+  <section class="origine" appReveal>
+    <img src="img/p33.jpg" alt="Plat camerounais servi avec plantains" width="720" height="480">
+    <div>
+      <h2>Origine et vision</h2>
+      <p>TchopMo est né en 2018 au Cameroun, pour les amoureux des mets africains. « Tchop » veut dire manger : ici, on mange bien et on partage.</p>
+      <p>Notre carte voyage entre le Cameroun, le Sénégal, la Côte d'Ivoire et le Congo, avec des recettes préparées comme à la maison.</p>
+      <a routerLink="/carte" class="lien">Découvrir la carte</a>
+    </div>
+  </section>
+
+  <section class="points">
+    @for (p of points; track p.titre; let i = $index) {
+      <article appReveal [style.--d]="i * 60 + 'ms'">
+        <span class="ico"><app-icon [name]="p.icon" [size]="26" /></span>
+        <h3>{{ p.titre }}</h3>
+        <p>{{ p.texte }}</p>
+      </article>
+    }
+  </section>
+
+  <section class="equipe" appReveal>
+    <h2>L'équipe et l'ambiance</h2>
+    <p>Une équipe de cuisiniers et de serveurs passionnés vous accueille chaque jour. Pour une fête, un repas d'entreprise ou une soirée à la maison, notre service traiteur et livraison vient à vous.</p>
+  </section>
+</div>

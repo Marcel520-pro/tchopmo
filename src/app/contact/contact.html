@@ -1,0 +1,55 @@
+<div class="page">
+  <h1>Contact et réservation</h1>
+  <p class="sous">Réservez une table, commandez un traiteur ou posez une question.</p>
+
+  <div class="cols">
+    <section class="infos" appReveal>
+      <h2>Infos pratiques</h2>
+      <ul>
+        <li><app-icon name="pin" [size]="22" /><span><strong>Adresse</strong>{{ adresse }}</span></li>
+        <li><app-icon name="clock" [size]="22" /><span><strong>Horaires</strong>{{ horaires }}</span></li>
+        <li><app-icon name="send" [size]="22" /><span><strong>WhatsApp</strong><a [href]="wa" target="_blank" rel="noopener">+237 6 59 40 02 71</a></span></li>
+      </ul>
+    </section>
+
+    <form class="form" (submit)="envoyer($event)" novalidate appReveal>
+      <h2>Formulaire de contact</h2>
+
+      <label>Votre nom
+        <input type="text" autocomplete="name" [value]="nom()" (input)="nom.set(val($event))">
+      </label>
+
+      <label>Objet
+        <select [value]="objet()" (change)="objet.set($any(val($event)))">
+          @for (o of objets; track o.id) { <option [value]="o.id" [selected]="objet() === o.id">{{ o.label }}</option> }
+        </select>
+      </label>
+
+      @if (objet() !== 'question') {
+        <div class="ligne">
+          <label>Date
+            <input type="date" [min]="today" [value]="date()" (input)="date.set(val($event))">
+          </label>
+          <label>Heure
+            <input type="time" [value]="heure()" (input)="heure.set(val($event))">
+          </label>
+          <label>Personnes
+            <input type="number" min="1" max="100" inputmode="numeric" [value]="personnes()" (input)="personnes.set(+val($event))">
+          </label>
+        </div>
+      }
+
+      <label>Message <span class="opt">{{ objet() === 'question' ? '' : '(facultatif)' }}</span>
+        <textarea rows="4" [value]="message()" (input)="message.set(val($event))"></textarea>
+      </label>
+
+      @if (essaye() && erreurs().length) {
+        <ul class="erreurs" role="alert">
+          @for (e of erreurs(); track e) { <li>{{ e }}</li> }
+        </ul>
+      }
+
+      <button type="submit" class="envoi"><app-icon name="send" [size]="20" /> Envoyer sur WhatsApp</button>
+    </form>
+  </div>
+</div>

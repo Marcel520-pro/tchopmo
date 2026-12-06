@@ -1,0 +1,81 @@
+<header class="top">
+  <a routerLink="/" class="brand" aria-label="TchopMo, accueil"><img src="img/logo.png" alt="" width="52" height="52"></a>
+  <nav aria-label="Navigation principale">
+    <a routerLink="/" class="accueil" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
+    <a routerLink="/carte" routerLinkActive="on">La carte</a>
+    <a routerLink="/galerie" routerLinkActive="on">Galerie</a>
+    <a routerLink="/histoire" routerLinkActive="on">Histoire</a>
+    <a routerLink="/contact" routerLinkActive="on">Contact</a>
+  </nav>
+  <button class="bag" (click)="open.set(true)" [attr.aria-label]="'Ma commande, ' + cart.count() + ' article(s)'">
+    <app-icon name="bag" [size]="22" />
+    @if (cart.count()) { <b>{{ cart.count() }}</b> }
+  </button>
+</header>
+<main><router-outlet /></main>
+<footer class="pied">
+  <div class="pied-grille">
+    <div class="col">
+      <span class="logo-puce"><img src="img/logo.png" alt="TchopMo" width="64" height="64"></span>
+      <p>Les saveurs d'Afrique, à table ou chez vous. Service traiteur et livraison.</p>
+    </div>
+    <div class="col liens">
+      <h2>Liens rapides</h2>
+      <a routerLink="/">Accueil</a>
+      <a routerLink="/carte">La carte</a>
+      <a routerLink="/galerie">Galerie</a>
+      <a routerLink="/histoire">Notre histoire</a>
+      <a routerLink="/contact">Contact</a>
+    </div>
+    <div class="col">
+      <h2>Nous contacter</h2>
+      <ul>
+        <li><app-icon name="pin" [size]="18" /> {{ adresse }}</li>
+        <li><app-icon name="clock" [size]="18" /> {{ horaires }}</li>
+        <li><app-icon name="send" [size]="18" /> <a [href]="wa" target="_blank" rel="noopener">+237 6 59 40 02 71</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h2>Une envie ?</h2>
+      <p>Commandez ou réservez directement par WhatsApp.</p>
+      <a class="wa" [href]="wa" target="_blank" rel="noopener"><app-icon name="send" [size]="20" /> Écrire sur WhatsApp</a>
+    </div>
+  </div>
+  <p class="droits">© 2026 TchopMo. Tous droits réservés.</p>
+</footer>
+
+<div class="voile" [class.open]="open()" (click)="open.set(false)"></div>
+<aside class="recap" [class.open]="open()" role="dialog" aria-modal="true" aria-label="Ma commande"
+       [attr.aria-hidden]="!open()" [attr.inert]="open() ? null : ''">
+  <div class="r-tete">
+    <h2>Ma commande</h2>
+    <button class="x" (click)="open.set(false)" aria-label="Fermer"><app-icon name="close" [size]="22" /></button>
+  </div>
+  @if (cart.detail().length) {
+    <ul>
+      @for (l of cart.detail(); track l.key) {
+        <li>
+          <div class="l-txt">
+            <strong>{{ l.p.nom }}</strong>
+            @if (l.opts.length) { <small>{{ l.opts.join(', ') }}</small> }
+            <span>{{ prix(l.sous) }}</span>
+          </div>
+          <div class="qte">
+            <button (click)="cart.dec(l.key)" aria-label="Retirer un"><app-icon name="minus" [size]="16" /></button>
+            <b>{{ l.qty }}</b>
+            <button (click)="cart.inc(l.key)" aria-label="Ajouter un"><app-icon name="plus" [size]="16" /></button>
+          </div>
+        </li>
+      }
+    </ul>
+    <div class="r-pied">
+      <p class="tot"><span>Total</span><b>{{ prix(cart.total()) }}</b></p>
+      <a class="wa" [href]="cart.whatsappUrl()" target="_blank" rel="noopener">
+        <app-icon name="send" [size]="20" /> Envoyer sur WhatsApp
+      </a>
+      <button class="vider" (click)="cart.clear()"><app-icon name="trash" [size]="16" /> Vider la commande</button>
+    </div>
+  } @else {
+    <p class="vide">Votre commande est vide. Ajoutez des plats depuis la carte.</p>
+  }
+</aside>

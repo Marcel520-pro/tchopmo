@@ -1,0 +1,19 @@
+:root{
+  color-scheme:dark;
+  --vert:#0B5D2E; --vert-hover:#0F7A3B; --vert-sombre:#083F20; --rouge:#C8281E;
+  --accent:#F2A516; --safran:#F2A516;
+  --fond:#0A120D; --blanc:#121D16; --encre:#F4F0E6; --gris:#A7B3AA; --ligne:rgba(242,165,22,.26);
+  --titre:'Lexend',system-ui,sans-serif; --sans:'Instrument Sans',system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-tap-highlight-color:transparent}
+body{font:400 16px/1.5 var(--sans);color:var(--encre);background:var(--fond)}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1!important;transform:none!important}
+}

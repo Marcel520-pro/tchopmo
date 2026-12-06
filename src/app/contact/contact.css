@@ -1,0 +1,27 @@
+:host{display:block}
+.page{max-width:1000px;margin:0 auto;padding:28px clamp(16px,4vw,48px) 80px}
+h1{font:500 clamp(2rem,5vw,3rem)/1.1 var(--titre);color:var(--encre)}
+.sous{color:var(--gris);margin:6px 0 28px}
+h2{font:500 1.5rem/1.2 var(--titre);color:var(--accent);margin-bottom:16px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .28s ease-out,transform .28s ease-out}
+.reveal.in{opacity:1;transform:none}
+.cols{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(20px,4vw,48px);align-items:start}
+.infos ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:18px}
+.infos li{display:flex;gap:14px;color:var(--accent)}
+.infos span{display:flex;flex-direction:column;color:var(--encre)}
+.infos strong{font-weight:600}
+.infos a{color:var(--accent)}
+.form{display:flex;flex-direction:column;gap:16px;padding:24px;background:var(--blanc);border:1px solid var(--ligne);border-radius:18px}
+.form h2{margin-bottom:0}
+label{display:flex;flex-direction:column;gap:6px;font-weight:500}
+.opt{font-weight:400;color:var(--gris)}
+input,select,textarea{width:100%;padding:11px 12px;font:inherit;font-size:16px;color:inherit;background:var(--fond);border:1px solid var(--ligne);border-radius:10px;transition:border-color .2s ease-out,box-shadow .2s ease-out}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(242,165,22,.3)}
+.ligne{display:grid;grid-template-columns:1.3fr 1fr .8fr;gap:12px}
+.erreurs{list-style:none;padding:12px 14px;border-radius:10px;background:rgba(200,40,30,.2);color:#FFB4AC;animation:fondu .2s ease-out}
+@keyframes fondu{from{opacity:0}to{opacity:1}}
+.envoi{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:12px;background:var(--vert);color:#fff;font-weight:600;transition:transform .15s ease-out,background-color .2s ease-out}
+.envoi:active{transform:scale(.96)}
+@media (hover:hover){.envoi:hover{background:var(--vert-hover)}}
+@media (max-width:760px){.cols{grid-template-columns:1fr}}
+@media (max-width:480px){.ligne{grid-template-columns:1fr 1fr}.ligne label:first-child{grid-column:1/-1}}

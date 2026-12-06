@@ -1,0 +1,42 @@
+<div class="page">
+  <h1>Galerie et avis</h1>
+  <p class="sous">Nos plats en images</p>
+
+  <div class="mur">
+    @for (p of photos; track p.img; let i = $index) {
+      <figure appReveal>
+        <button (click)="show(i)" [attr.aria-label]="'Agrandir la photo : ' + p.nom" [style.aspect-ratio]="p.ratio">
+          <img [src]="'img/' + p.img + '.jpg'" [alt]="p.nom" loading="lazy">
+          <span class="leg">{{ p.nom }}</span>
+        </button>
+      </figure>
+    }
+  </div>
+
+  <h2 class="t-avis">Ils ont goûté</h2>
+  <div class="avis">
+    @for (a of avis; track a.nom) {
+      <blockquote appReveal>
+        <span class="etoiles" role="img" aria-label="5 étoiles sur 5">
+          @for (s of etoiles; track s) { <app-icon name="star" [size]="18" [fill]="true" /> }
+        </span>
+        <p>{{ a.texte }}</p>
+        <footer>{{ a.nom }}</footer>
+      </blockquote>
+    }
+  </div>
+</div>
+
+<div class="voile" [class.open]="isOpen()" (click)="close()"></div>
+<div class="visio" [class.open]="isOpen()" role="dialog" aria-modal="true" aria-label="Photo agrandie"
+     [attr.aria-hidden]="!isOpen()" [attr.inert]="isOpen() ? null : ''">
+  <button class="b fermer" (click)="close()" aria-label="Fermer"><app-icon name="close" [size]="22" /></button>
+  <button class="b prec" (click)="prev()" aria-label="Photo précédente"><app-icon name="left" [size]="24" /></button>
+  @for (p of [current()]; track p.img) {
+    <figure class="grande">
+      <img [src]="'img/' + p.img + '.jpg'" [alt]="p.nom">
+      <figcaption>{{ p.nom }}</figcaption>
+    </figure>
+  }
+  <button class="b suiv" (click)="next()" aria-label="Photo suivante"><app-icon name="right" [size]="24" /></button>
+</div>

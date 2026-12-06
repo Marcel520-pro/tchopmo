@@ -1,0 +1,94 @@
+<section class="hero">
+  <div class="txt">
+    <p class="eyebrow" style="--i:0"><span class="trait"></span>Cuisine africaine authentique</p>
+    <h1 style="--i:1">Les saveurs d'Afrique <em>à votre table</em></h1>
+    <span class="filet" style="--i:2"></span>
+    <p class="intro" style="--i:2">Cuisine du Cameroun, du Sénégal, de Côte d'Ivoire et du Congo, préparée depuis 2018.</p>
+    <div class="actions" style="--i:3">
+      <a routerLink="/carte" class="btn plein">Commander <app-icon name="arrow" [size]="18" /></a>
+      <a routerLink="/contact" class="btn contour">Réserver une table <app-icon name="calendar" [size]="18" /></a>
+    </div>
+    <ul class="points" style="--i:4">
+      @for (p of points; track p.titre) {
+        <li>
+          <app-icon [name]="p.icon" [size]="22" />
+          <span><strong>{{ p.titre }}</strong>{{ p.texte }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+  <div class="plat">
+    <img src="img/p30.jpg" alt="Thiou, plat sénégalais servi avec du riz blanc" width="720" height="720">
+    <div class="sceau" aria-hidden="true"><span>Depuis</span><b>2018</b><span>TchopMo</span></div>
+  </div>
+</section>
+
+<section class="bloc" appReveal>
+  <p class="eyebrow centre"><span class="trait"></span>À découvrir<span class="trait"></span></p>
+  <h2>Notre <em>sélection</em></h2>
+  <p class="sous">Quatre plats pour commencer le voyage.</p>
+  <div class="cartes">
+    @for (p of selection; track p.id; let i = $index) {
+      <article class="carte" appReveal [style.--d]="i * 60 + 'ms'">
+        <a routerLink="/carte" class="media" [attr.aria-label]="'Voir ' + p.nom + ' sur la carte'">
+          <img [src]="'img/' + p.img + '.jpg'" [alt]="p.nom" loading="lazy" width="360" height="360">
+        </a>
+        <h3>{{ p.nom }}</h3>
+        <p class="desc">{{ p.desc }}</p>
+        <div class="bas">
+          <span class="prix">{{ prix(p.prix) }}</span>
+          <button class="rond" [class.ok]="added() === p.id" (click)="add(p)" [attr.aria-label]="'Ajouter ' + p.nom + ' à la commande'">
+            @if (added() === p.id) { <app-icon name="check" [size]="18" /> } @else { <app-icon name="bag" [size]="18" /> }
+          </button>
+        </div>
+      </article>
+    }
+  </div>
+  <a routerLink="/carte" class="btn contour centre-btn">Voir toute la carte <app-icon name="arrow" [size]="18" /></a>
+</section>
+
+<section class="bloc histoire" appReveal>
+  <div class="h-txt">
+    <p class="eyebrow"><span class="trait"></span>Notre histoire</p>
+    <h2>La passion dans <em>chaque assiette</em></h2>
+    <p>TchopMo est né en 2018 au Cameroun, pour les amoureux des mets africains. Notre carte voyage entre le Cameroun, le Sénégal, la Côte d'Ivoire et le Congo, avec des recettes préparées comme à la maison.</p>
+    <a routerLink="/histoire" class="btn contour">En savoir plus <app-icon name="arrow" [size]="18" /></a>
+    <ul class="stats">
+      @for (s of stats; track s.l) { <li><b>{{ s.n }}</b><span>{{ s.l }}</span></li> }
+    </ul>
+  </div>
+  <div class="mosaique">
+    <img class="grande" src="img/p34.jpg" alt="Poulet à la moambe servi avec du riz" loading="lazy">
+    <img src="img/p17.jpg" alt="Plateau d'attiéké et poisson braisé" loading="lazy">
+    <img src="img/p24.jpg" alt="Poisson en papillote de feuilles de bananier" loading="lazy">
+  </div>
+</section>
+
+<section class="bloc" appReveal>
+  <p class="eyebrow centre"><span class="trait"></span>Avis clients<span class="trait"></span></p>
+  <h2>Ce que disent <em>nos clients</em></h2>
+  <div class="rail">
+    <button class="fleche" (click)="go(-1)" aria-label="Avis précédent"><app-icon name="left" [size]="20" /></button>
+    <div class="avis-liste">
+      @for (a of avis; track a.nom; let i = $index) {
+        <blockquote class="avis" [class.actif]="actif() === i">
+          <div class="tete">
+            <span class="initiale">{{ a.nom.charAt(0) }}</span>
+            <span class="etoiles" role="img" aria-label="5 étoiles sur 5">
+              @for (s of etoiles; track s) { <app-icon name="star" [size]="15" [fill]="true" /> }
+            </span>
+            <app-icon class="guillemets" name="quote" [size]="26" />
+          </div>
+          <p>{{ a.texte }}</p>
+          <footer><strong>{{ a.nom }}</strong><span>Client</span></footer>
+        </blockquote>
+      }
+    </div>
+    <button class="fleche" (click)="go(1)" aria-label="Avis suivant"><app-icon name="right" [size]="20" /></button>
+  </div>
+  <div class="points-nav" role="group" aria-label="Choisir un avis">
+    @for (a of avis; track a.nom; let i = $index) {
+      <button [class.on]="actif() === i" (click)="actif.set(i)" [attr.aria-label]="'Avis de ' + a.nom"></button>
+    }
+  </div>
+</section>

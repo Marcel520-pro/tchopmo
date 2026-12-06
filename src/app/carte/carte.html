@@ -1,0 +1,82 @@
+<div class="page">
+  <h1>La carte</h1>
+  <p class="sous">Saveurs d'Afrique, prix en FCFA</p>
+
+  <div class="tabs" role="tablist" aria-label="Catégories de la carte">
+    <span class="pill" aria-hidden="true" [style.transform]="'translateX(' + ind().x + 'px)'" [style.width.px]="ind().w"></span>
+    @for (c of cats; track c.id) {
+      <button #tab role="tab" [class.on]="active() === c.id" [attr.aria-selected]="active() === c.id" (click)="select(c.id)">
+        <app-icon [name]="c.icon" [size]="18" /><span>{{ c.label }}</span>
+      </button>
+    }
+  </div>
+
+  <div class="panel" [class.leaving]="leaving()" role="tabpanel">
+    @for (g of groups(); track g.nom; let i = $index) {
+      <section class="groupe" appReveal [style.--d]="i * 50 + 'ms'">
+        @if (g.nom) { <h2>{{ g.nom }}</h2> }
+        <div class="grid">
+          @for (p of g.items; track p.id) {
+            <article class="card">
+              <button class="open" (click)="openDetail(p)">
+                <span class="media">
+                  @if (p.img) {
+                    <img [src]="'img/' + p.img + '.jpg'" [alt]="p.nom" loading="lazy" width="360" height="270">
+                  } @else {
+                    <span class="noimg" [attr.data-cat]="p.cat"><app-icon [name]="icone(p.cat)" [size]="40" /></span>
+                  }
+                </span>
+                <span class="info">
+                  <span class="nom">{{ p.nom }}</span>
+                  <span class="prix">{{ prix(p.prix) }}</span>
+                </span>
+              </button>
+              <button class="add" [class.ok]="added() === p.id" (click)="add(p, $event)">
+                @if (added() === p.id) { <app-icon name="check" [size]="18" /> Ajouté }
+                @else { <app-icon name="plus" [size]="18" /> Ajouter }
+              </button>
+            </article>
+          }
+        </div>
+      </section>
+    }
+  </div>
+</div>
+
+<div class="voile" [class.open]="isOpen()" (click)="close()"></div>
+<aside class="drawer" [class.open]="isOpen()" role="dialog" aria-modal="true" aria-label="Détail du plat"
+       [attr.aria-hidden]="!isOpen()" [attr.inert]="isOpen() ? null : ''">
+  @if (shown(); as p) {
+    <button #closeBtn class="fermer" (click)="close()" aria-label="Fermer"><app-icon name="close" [size]="22" /></button>
+    <div class="d-media">
+      @if (p.img) { <img [src]="'img/' + p.img + '.jpg'" [alt]="p.nom"> }
+      @else { <span class="noimg" [attr.data-cat]="p.cat"><app-icon [name]="icone(p.cat)" [size]="56" /></span> }
+    </div>
+    <div class="d-corps">
+      @if (p.pays) { <p class="pays">{{ p.pays }}</p> }
+      <h2>{{ p.nom }}</h2>
+      <p class="d-prix">{{ prix(p.prix) }}</p>
+      <p>{{ p.desc }}</p>
+
+      <h3>Allergènes</h3>
+      @if (p.allergenes.length) {
+        <p class="alg"><app-icon name="alert" [size]="18" /> {{ p.allergenes.join(', ') }}</p>
+      } @else { <p class="alg">Aucun allergène majeur déclaré.</p> }
+
+      @if (p.options.length) {
+        <h3>Options</h3>
+        <div class="opts">
+          @for (o of p.options; track o) {
+            <button class="chip" [class.on]="chosen().includes(o)" [attr.aria-pressed]="chosen().includes(o)" (click)="toggle(o)">
+              @if (chosen().includes(o)) { <app-icon name="check" [size]="16" /> }{{ o }}
+            </button>
+          }
+        </div>
+      }
+      <button class="add grand" [class.ok]="added() === p.id" (click)="addFromDrawer()">
+        @if (added() === p.id) { <app-icon name="check" [size]="20" /> Ajouté à la commande }
+        @else { <app-icon name="plus" [size]="20" /> Ajouter, {{ prix(p.prix) }} }
+      </button>
+    </div>
+  }
+</aside>
